@@ -1,9 +1,15 @@
 type HighlightProps = {
   children: React.ReactNode;
   className?: string;
+  /** Let long phrases wrap — each line gets its own marker stroke. */
+  wrap?: boolean;
 };
 
-export function Highlight({ children, className }: HighlightProps) {
+export function Highlight({ children, className, wrap = false }: HighlightProps) {
+  if (wrap) {
+    return <span className={`highlight-wrap ${className ?? ""}`}>{children}</span>;
+  }
+
   return (
     <span className={`relative inline-block whitespace-nowrap ${className ?? ""}`}>
       <img

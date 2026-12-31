@@ -1,51 +1,63 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { SecondaryButton } from "@/components/ui/SecondaryButton";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Highlight } from "@/components/ui/Highlight";
 import { Reveal } from "@/components/ui/Reveal";
 import type { HeroPhotos } from "@/sanity/lib/homePage";
 
-// Each paw starts closer to the hero's center and animates outward to its resting
+// Each paw starts closer to the eyebrow text and animates outward to its resting
 // spot, tilting slightly further on the way before settling into its final angle.
-const BALLS = [
-  { src: "https://res.cloudinary.com/du0witbcr/image/upload/v1782665000/pampered-paws/icons/ball-3.svg", className: "left-[78%] top-[16%] hidden lg:block", toRot: 33, fromX: -70, fromY: 50, fromRot: 45, delay: 0 },
-  { src: "https://res.cloudinary.com/du0witbcr/image/upload/v1782664993/pampered-paws/icons/ball-1.svg", className: "left-[80%] top-[54%] hidden lg:block", toRot: -17, fromX: -60, fromY: -50, fromRot: -27, delay: 100 },
-  { src: "https://res.cloudinary.com/du0witbcr/image/upload/v1782664994/pampered-paws/icons/ball-2.svg", className: "left-[20%] top-[16%] hidden lg:block", toRot: -30, fromX: 60, fromY: 50, fromRot: -20, delay: 200 },
-  { src: "https://res.cloudinary.com/du0witbcr/image/upload/v1782665001/pampered-paws/icons/ball-4.svg", className: "left-[18%] top-[54%] hidden lg:block", toRot: 25, fromX: 60, fromY: -50, fromRot: 35, delay: 300 },
-];
+const PAWS = {
+  left: { src: "https://res.cloudinary.com/du0witbcr/image/upload/v1782664994/pampered-paws/icons/ball-2.svg", toRot: -30, fromX: 40, fromRot: -20 },
+  right: { src: "https://res.cloudinary.com/du0witbcr/image/upload/v1782665000/pampered-paws/icons/ball-3.svg", toRot: 33, fromX: -40, fromRot: 45 },
+};
+
+function EyebrowPaw({ side }: { side: keyof typeof PAWS }) {
+  const paw = PAWS[side];
+  return (
+    <img
+      src={paw.src}
+      alt=""
+      aria-hidden
+      className="ball-expand pointer-events-none size-8 shrink-0 sm:size-10"
+      style={
+        {
+          "--ball-from-x": `${paw.fromX}px`,
+          "--ball-from-y": "0px",
+          "--ball-from-rot": `${paw.fromRot}deg`,
+          "--ball-to-rot": `${paw.toRot}deg`,
+        } as React.CSSProperties
+      }
+    />
+  );
+}
 
 export function Hero({ photos }: { photos: HeroPhotos }) {
   return (
     <section className="relative flex flex-col items-center gap-3xl overflow-hidden px-lg pt-xl pb-3xl sm:gap-6xl sm:py-6xl lg:gap-7xl lg:py-7xl">
-      {BALLS.map((ball) => (
-        <img
-          key={ball.src}
-          src={ball.src}
-          alt=""
-          aria-hidden
-          className={`ball-expand pointer-events-none absolute z-0 size-14 ${ball.className}`}
-          style={
-            {
-              "--ball-from-x": `${ball.fromX}px`,
-              "--ball-from-y": `${ball.fromY}px`,
-              "--ball-from-rot": `${ball.fromRot}deg`,
-              "--ball-to-rot": `${ball.toRot}deg`,
-              animationDelay: `${ball.delay}ms`,
-            } as React.CSSProperties
-          }
-        />
-      ))}
       <div className="relative z-10 flex w-full max-w-[1240px] flex-col items-center gap-lg sm:gap-s+">
         <Reveal>
-          <Eyebrow>Professional pet grooming · Since 1979</Eyebrow>
+          <div className="flex items-center justify-center gap-xs sm:gap-sm">
+            <EyebrowPaw side="left" />
+            <span className="flex items-center gap-xs whitespace-nowrap font-sans text-label-default uppercase tracking-[0.14em] text-text-primary sm:gap-sm sm:text-label-lg sm:tracking-[0.18em]">
+              Show &amp; Pet
+              <span aria-hidden className="size-1.5 rounded-full bg-text-primary" /> Since 1979
+            </span>
+            <EyebrowPaw side="right" />
+          </div>
         </Reveal>
         <Reveal delay={100}>
-          <h1 className="max-w-[736px] text-center font-serif text-h2 text-text-primary lg:text-display-h1">
-            Forty-seven years of grooming, <Highlight>done right</Highlight>
+          <h1 className="text-center font-serif text-[clamp(24px,8.2vw,48px)] font-semibold leading-[1.15] tracking-[-0.3px] text-text-primary lg:text-display-h1">
+            Professional Grooming
+            <br /> for Dogs &amp; Cats
           </h1>
         </Reveal>
         <Reveal delay={200}>
+          <p className="max-w-[340px] text-balance text-center font-sans text-[18px] font-bold leading-[1.75] text-text-primary sm:max-w-none sm:text-[20px]">
+            Where <Highlight wrap>trust, safety, education, and craftsmanship</Highlight> come together.
+          </p>
+        </Reveal>
+        <Reveal delay={300}>
           <p className="max-w-[536px] text-center font-sans text-label-lg text-brand-neutral-lighter">
             Forty-seven years of expert grooming across the GTA — built around
             your pet&rsquo;s coat, temperament and your standards. No
@@ -53,7 +65,7 @@ export function Hero({ photos }: { photos: HeroPhotos }) {
             who&rsquo;ve done this for decades.
           </p>
         </Reveal>
-        <Reveal delay={300}>
+        <Reveal delay={400}>
           <div className="flex flex-col items-center justify-center gap-lg sm:flex-row">
             <Button withIcon href="/request-an-appointment">
               Request An Appointment

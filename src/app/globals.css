@@ -157,7 +157,16 @@ body {
   transform: translateY(-0.25rem) scale(1.02);
 }
 
-/* Hero paw decorations: expand outward from center on load, tilting in as they settle */
+/* Marker underline for phrases that may wrap: the brush repeats under every line */
+.highlight-wrap {
+  padding-bottom: 0.4em;
+  background: url("https://res.cloudinary.com/du0witbcr/image/upload/v1783636118/highlight_nxamkz.png")
+    no-repeat center bottom / 100% 0.7em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Hero paw badges: expand outward from center on load, tilting in as they settle */
 @keyframes ball-expand {
   from {
     transform: translate(var(--ball-from-x), var(--ball-from-y)) rotate(var(--ball-from-rot));
