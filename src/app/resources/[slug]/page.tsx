@@ -12,8 +12,9 @@ export async function generateStaticParams() {
   return resources.map((resource) => ({ slug: resource.slug }));
 }
 
-export default async function ResourcePostPage({ params }: { params: { slug: string } }) {
-  const resource = await getResourceBySlug(params.slug);
+export default async function ResourcePostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const resource = await getResourceBySlug(slug);
   if (!resource) notFound();
 
   const otherResources = (await getOtherResources(resource.slug)).slice(0, 7);

@@ -18,8 +18,9 @@ export async function generateStaticParams() {
   return locations.map((location) => ({ slug: location.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const location = await getLocationBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const location = await getLocationBySlug(slug);
   if (!location) return {};
   return {
     title: location.metaTitle,
@@ -27,8 +28,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function LocationDetailPage({ params }: { params: { slug: string } }) {
-  const [location, blogPosts] = await Promise.all([getLocationBySlug(params.slug), getBlogPosts()]);
+export default async function LocationDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const [location, blogPosts] = await Promise.all([getLocationBySlug(slug), getBlogPosts()]);
   if (!location) notFound();
 
   return (

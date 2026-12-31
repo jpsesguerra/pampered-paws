@@ -12,8 +12,9 @@ export async function generateStaticParams() {
   return programs.map((program) => ({ slug: program.slug }));
 }
 
-export default async function ProgramDetailPage({ params }: { params: { slug: string } }) {
-  const program = await getProgramBySlug(params.slug);
+export default async function ProgramDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const program = await getProgramBySlug(slug);
   if (!program) notFound();
 
   const otherPrograms = await getOtherPrograms(program.slug);

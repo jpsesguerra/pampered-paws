@@ -15,8 +15,9 @@ export async function generateStaticParams() {
   return jobPostings.map((posting) => ({ slug: posting.slug }));
 }
 
-export default async function JobPostingPage({ params }: { params: { slug: string } }) {
-  const jobPosting = await getJobPostingBySlug(params.slug);
+export default async function JobPostingPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const jobPosting = await getJobPostingBySlug(slug);
   if (!jobPosting) notFound();
 
   const otherJobPostings = (await getOtherJobPostings(jobPosting.slug)).slice(0, 7);

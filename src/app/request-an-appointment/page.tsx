@@ -4,9 +4,9 @@ import { getLocations } from "@/sanity/lib/locations";
 export default async function RequestAppointmentPage({
   searchParams,
 }: {
-  searchParams: { location?: string };
+  searchParams: Promise<{ location?: string }>;
 }) {
-  const locations = await getLocations();
+  const [{ location }, locations] = await Promise.all([searchParams, getLocations()]);
 
-  return <AppointmentInquiryForm locations={locations} initialLocationSlug={searchParams.location} />;
+  return <AppointmentInquiryForm locations={locations} initialLocationSlug={location} />;
 }
