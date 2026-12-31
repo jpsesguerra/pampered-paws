@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { withCharacterCount } from "../components/CharacterCount";
+import { limitedText } from "./objects/limitedText";
 
 // Limits are sized to the service card layout: going past them wraps onto extra
 // lines and makes neighbouring cards look uneven, so they block publishing.
@@ -9,28 +10,6 @@ const MIN_LIST_ITEMS = 3;
 const MAX_LIST_ITEMS = 8;
 const MAX_LIST_ITEM_LENGTH = 65;
 const MIN_IMAGE_WIDTH = 800;
-
-function limitedText(options: {
-  name: string;
-  title: string;
-  max: number;
-  description: string;
-  type?: "string" | "text";
-}) {
-  const { name, title, max, description, type = "string" } = options;
-  return defineField({
-    name,
-    title,
-    type,
-    description,
-    ...(type === "text" ? { rows: 4 } : {}),
-    components: { input: withCharacterCount(max) },
-    validation: (r) => [
-      r.required().error(`${title} is required.`),
-      r.max(max).error(`Keep this to ${max} characters so the layout stays even.`),
-    ],
-  });
-}
 
 const groomingServiceCard = defineArrayMember({
   name: "groomingServiceCard",

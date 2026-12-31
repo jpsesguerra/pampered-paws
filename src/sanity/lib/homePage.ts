@@ -1,6 +1,7 @@
 import { client } from "./client";
 import { homePageQuery } from "./queries";
 import { urlFor } from "./image";
+import { HOME_BANNER, type HomeBanner } from "@/lib/data/homeBanner";
 import type { Image as SanityImage } from "sanity";
 
 export type HeroPhoto = { src: string; alt: string };
@@ -8,13 +9,13 @@ export type HeroPhotos = { left: HeroPhoto; center: HeroPhoto; right: HeroPhoto 
 
 type HeroImage = SanityImage & { alt?: string };
 
-type HomePageDoc = {
+type HomePageDoc = Partial<HomeBanner> & {
   heroLeft?: HeroImage;
   heroCenter?: HeroImage;
   heroRight?: HeroImage;
 };
 
-// Shown for any slot an editor hasn't filled in yet (or if Sanity is unreachable).
+// Shown for any slot an editor hasn't filled in yet.
 const DEFAULT_HERO_PHOTOS: HeroPhotos = {
   left: {
     src: "https://res.cloudinary.com/du0witbcr/image/upload/v1783544610/C80F382A-DF83-4030-9402-3EF6F6213650_y1lbox.jpg",
@@ -40,16 +41,22 @@ function toHeroPhoto(image: HeroImage | undefined, width: number, height: number
   };
 }
 
-export async function getHeroPhotos(): Promise<HeroPhotos> {
-  let doc: HomePageDoc | null = null;
-  try {
-    doc = await client.fetch(homePageQuery);
-  } catch {
-    return DEFAULT_HERO_PHOTOS;
-  }
+export async function getHomePage(): Promise<{ banner: HomeBanner; photos: HeroPhotos }> {
+  const doc: HomePageDoc | null = await client.fetch(homePageQuery);
   return {
-    left: toHeroPhoto(doc?.heroLeft, 828, 1194, DEFAULT_HERO_PHOTOS.left),
-    center: toHeroPhoto(doc?.heroCenter, 1345, 1194, DEFAULT_HERO_PHOTOS.center),
-    right: toHeroPhoto(doc?.heroRight, 828, 1194, DEFAULT_HERO_PHOTOS.right),
+    banner: {
+      eyebrowLeft: doc?.eyebrowLeft || HOME_BANNER.eyebrowLeft,
+      eyebrowRight: doc?.eyebrowRight || HOME_BANNER.eyebrowRight,
+      headingLine1: doc?.headingLine1 || HOME_BANNER.headingLine1,
+      headingLine2: doc?.headingLine2 || HOME_BANNER.headingLine2,
+      subtitle: doc?.subtitle || HOME_BANNER.subtitle,
+      subtitleHighlight: doc?.subtitleHighlight || HOME_BANNER.subtitleHighlight,
+      intro: doc?.intro || HOME_BANNER.intro,
+    },
+    photos: {
+      left: toHeroPhoto(doc?.heroLeft, 828, 1194, DEFAULT_HERO_PHOTOS.left),
+      center: toHeroPhoto(doc?.heroCenter, 1345, 1194, DEFAULT_HERO_PHOTOS.center),
+      right: toHeroPhoto(doc?.heroRight, 828, 1194, DEFAULT_HERO_PHOTOS.right),
+    },
   };
 }

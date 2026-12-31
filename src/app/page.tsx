@@ -13,19 +13,19 @@ import { BlogTeaser } from "@/components/sections/BlogTeaser";
 import { Reveal } from "@/components/ui/Reveal";
 import { getAllTestimonials } from "@/sanity/lib/testimonials";
 import { getBlogPosts } from "@/sanity/lib/blog";
-import { getHeroPhotos } from "@/sanity/lib/homePage";
+import { getHomePage } from "@/sanity/lib/homePage";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const [testimonials, blogPosts, heroPhotos] = await Promise.all([
+  const [testimonials, blogPosts, { banner, photos }] = await Promise.all([
     getAllTestimonials(),
     getBlogPosts(),
-    getHeroPhotos(),
+    getHomePage(),
   ]);
   return (
     <>
-      <Hero photos={heroPhotos} />
+      <Hero banner={banner} photos={photos} />
       <Reveal>
         <BreedCarousel />
       </Reveal>

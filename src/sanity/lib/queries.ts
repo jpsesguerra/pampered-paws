@@ -55,6 +55,9 @@ const jobPostingProjection = groq`{ ..., "slug": slug.current }`;
 export const allJobPostingsQuery = groq`*[_type == "jobPosting" && active != false] | order(title asc) ${jobPostingProjection}`;
 export const jobPostingBySlugQuery = groq`*[_type == "jobPosting" && slug.current == $slug][0] ${jobPostingProjection}`;
 
-export const homePageQuery = groq`*[_type == "homePage" && _id == "homePage"][0]{ heroLeft, heroCenter, heroRight }`;
+export const homePageQuery = groq`*[_type == "homePage" && _id == "homePage"][0]{
+  eyebrowLeft, eyebrowRight, headingLine1, headingLine2, subtitle, subtitleHighlight, intro,
+  heroLeft, heroCenter, heroRight
+}`;
 
 export const groomingPageQuery = groq`*[_type == "groomingPage" && _id == "groomingPage"][0]{ servicesHeading, servicesIntro, services }`;
