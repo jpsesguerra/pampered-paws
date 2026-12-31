@@ -9,9 +9,11 @@ import breedPricing from "./breedPricing";
 import service from "./service";
 import jobPosting from "./jobPosting";
 import homePage from "./homePage";
+import groomingPage from "./groomingPage";
 
 export const schemaTypes = [
   homePage,
+  groomingPage,
   location,
   teamMember,
   testimonial,
