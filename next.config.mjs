@@ -8,6 +8,8 @@ const nextConfig = {
       { source: "/schooling/find-a-location", destination: "/locations", permanent: true },
       { source: "/news-and-events", destination: "/blog", permanent: true },
       { source: "/franchising", destination: "/franchise", permanent: true },
+      // Content is edited in the hosted Studio, not on this site.
+      { source: "/studio/:path*", destination: "https://pampered-paws.sanity.studio", permanent: false },
     ];
   },
   images: {

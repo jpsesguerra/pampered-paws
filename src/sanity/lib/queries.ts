@@ -1,4 +1,5 @@
-import { groq } from "next-sanity";
+// Tags GROQ strings for editor syntax highlighting; returns the string unchanged.
+const groq = String.raw;
 
 const locationProjection = groq`{
   ...,
