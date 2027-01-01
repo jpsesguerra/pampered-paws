@@ -65,7 +65,7 @@ export function Header({ locations = [] }: { locations?: Location[] }) {
     <header className="flex items-center justify-center px-lg py-lg sm:px-xl">
       <div className="flex w-full max-w-[1240px] flex-col">
         <div className="flex w-full items-center justify-center rounded-full bg-surface-white px-lg py-md sm:px-xl sm:py-lg lg:justify-between lg:pl-xl lg:pr-lg">
-          <Link href="/" className="block h-[57px] w-[238px] shrink-0 sm:h-[59px] sm:w-[247px]">
+          <Link href="/" className="block h-[57px] w-[238px] shrink-0 sm:h-[59px] sm:w-[247px] lg:h-[48px] lg:w-[200px] xl:h-[59px] xl:w-[247px]">
             <Image
               src="https://res.cloudinary.com/du0witbcr/image/upload/v1782664982/pampered-paws/images/logo.png"
               alt="Pampered Paws®"
@@ -76,7 +76,7 @@ export function Header({ locations = [] }: { locations?: Location[] }) {
             />
           </Link>
 
-          <nav className="hidden flex-1 items-center justify-center gap-2xl lg:flex">
+          <nav className="hidden flex-1 items-center justify-center gap-lg lg:flex xl:gap-2xl">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -87,7 +87,7 @@ export function Header({ locations = [] }: { locations?: Location[] }) {
               </Link>
             ))}
           </nav>
-          <Button href="/request-an-appointment" className="hidden lg:flex">
+          <Button href="/request-an-appointment" className="hidden shrink-0 lg:flex">
             Request An Appointment
           </Button>
         </div>
